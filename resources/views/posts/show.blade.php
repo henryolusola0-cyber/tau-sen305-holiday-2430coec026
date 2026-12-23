@@ -4,28 +4,44 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{{ $post->title }} — TAU-SEN 305 Blog</title>
+    <script>
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+        }
+    </script>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="bg-gray-100 text-gray-800">
-    <nav class="bg-white shadow-sm border-b">
-        <div class="max-w-4xl mx-auto px-4 py-4 flex justify-between items-center">
-            <a href="{{ route('home') }}" class="text-indigo-600 font-semibold hover:underline">&larr; Back to All Posts</a>
-            @auth
-                <a href="{{ route('dashboard') }}" class="text-sm text-gray-700 hover:text-indigo-600">Dashboard</a>
-            @endauth
+<body>
+    <nav class="sticky top-0 z-40 border-b border-slate-200/80 bg-white/90 backdrop-blur-xl dark:border-slate-800 dark:bg-slate-950/90">
+        <div class="mx-auto flex h-16 max-w-5xl items-center justify-between px-4 sm:px-6">
+            <a href="{{ route('home') }}" class="flex items-center gap-2 text-sm font-bold text-slate-700 hover:text-indigo-600 dark:text-slate-200">
+                <span aria-hidden="true">←</span> Back to articles
+            </a>
+            <div class="flex items-center gap-2">
+                <button type="button" onclick="toggleTheme()" aria-label="Toggle color theme" class="grid h-10 w-10 place-items-center rounded-xl border border-slate-200 bg-white text-slate-600 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300">
+                    <svg class="h-5 w-5 dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M20.354 15.354A9 9 0 018.646 3.646 9 9 0 1020.354 15.354z"/></svg>
+                    <svg class="hidden h-5 w-5 dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 3v2m0 14v2m9-9h-2M5 12H3m15.364-6.364l-1.414 1.414M7.05 16.95l-1.414 1.414m12.728 0l-1.414-1.414M7.05 7.05L5.636 5.636M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+                </button>
+                @auth
+                    <a href="{{ route('dashboard') }}" class="secondary-button hidden sm:inline-flex">Dashboard</a>
+                @else
+                    <a href="{{ route('login') }}" class="primary-button">Sign in</a>
+                @endauth
+            </div>
         </div>
     </nav>
 
-    <main class="max-w-4xl mx-auto px-4 py-8">
+    <main class="mx-auto max-w-5xl px-4 py-8 sm:px-6 sm:py-12">
         @if(session('success'))
-            <div class="mb-6 p-4 bg-green-100 border border-green-300 text-green-800 rounded-lg">
+            <div class="mb-6 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-medium text-emerald-800 dark:border-emerald-900 dark:bg-emerald-950/40 dark:text-emerald-300">
                 {{ session('success') }}
             </div>
         @endif
 
-        <article class="bg-white rounded-xl shadow-sm p-8 mb-8 border">
-            <div class="flex flex-wrap justify-between items-center gap-2 mb-4">
-                <span class="text-xs font-semibold bg-indigo-50 text-indigo-700 px-3 py-1 rounded-full">
+        <article class="mb-8 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-10 dark:border-slate-800 dark:bg-slate-900">
+            <div class="mb-6 flex flex-wrap items-center justify-between gap-3">
+                <span class="rounded-full bg-indigo-50 px-3 py-1.5 text-xs font-bold text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300">
                     {{ $post->category->name }}
                 </span>
                 @can('update', $post)
@@ -40,44 +56,48 @@
                 @endcan
             </div>
 
-            <h1 class="text-3xl font-bold mb-2">{{ $post->title }}</h1>
-            <p class="text-sm text-gray-500 mb-6">
-                By <span class="font-medium text-gray-700">{{ $post->user->name }}</span> • {{ $post->published_at?->format('M d, Y') ?? 'Draft' }}
-            </p>
+            <h1 class="max-w-4xl text-3xl font-bold leading-tight tracking-tight text-slate-950 sm:text-5xl dark:text-white">{{ $post->title }}</h1>
+            <div class="mt-6 flex items-center gap-3 border-b border-slate-100 pb-6 dark:border-slate-800">
+                <span class="grid h-10 w-10 place-items-center rounded-full bg-slate-900 text-sm font-bold text-white dark:bg-indigo-600">{{ strtoupper(substr($post->user->name, 0, 1)) }}</span>
+                <div>
+                    <p class="text-sm font-bold text-slate-800 dark:text-slate-200">{{ $post->user->name }}</p>
+                    <p class="text-xs text-slate-500 dark:text-slate-400">{{ $post->published_at?->format('F d, Y') ?? 'Draft' }} • {{ max(1, ceil(str_word_count($post->body) / 200)) }} min read</p>
+                </div>
+            </div>
 
-            <div class="prose max-w-none text-gray-700 leading-relaxed whitespace-pre-line">
+            <div class="prose prose-slate mt-8 max-w-none text-lg leading-8 dark:prose-invert">
                 {{ $post->body }}
             </div>
         </article>
 
         <!-- Comments Section -->
-        <section class="bg-white rounded-xl shadow-sm p-8 border">
-            <h2 class="text-xl font-bold mb-6">Comments ({{ $post->comments->count() }})</h2>
+        <section class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8 dark:border-slate-800 dark:bg-slate-900">
+            <h2 class="mb-6 text-xl font-bold text-slate-950 dark:text-white">Comments <span class="text-slate-400">({{ $post->comments->count() }})</span></h2>
 
             @auth
                 <form method="POST" action="{{ route('comments.store', $post) }}" class="mb-8">
                     @csrf
-                    <textarea name="body" rows="3" placeholder="Write a comment..." class="w-full rounded-lg border-gray-300 mb-2" required>{{ old('body') }}</textarea>
+                    <textarea name="body" rows="4" placeholder="Share your thoughts..." class="form-control mb-3" required>{{ old('body') }}</textarea>
                     @error('body')
                         <p class="text-red-600 text-xs mb-2">{{ $message }}</p>
                     @enderror
-                    <button type="submit" class="bg-indigo-600 text-white px-5 py-2 rounded-lg text-sm hover:bg-indigo-700">Post Comment</button>
+                    <button type="submit" class="primary-button">Post comment</button>
                 </form>
             @else
-                <p class="text-sm text-gray-600 mb-6 bg-gray-50 p-4 rounded-lg">
+                <p class="mb-6 rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm text-slate-600 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-400">
                     Please <a href="{{ route('login') }}" class="text-indigo-600 font-semibold hover:underline">log in</a> to leave a comment.
                 </p>
             @endauth
 
             <div class="space-y-4">
                 @forelse($post->comments as $comment)
-                    <div class="p-4 bg-gray-50 rounded-lg border flex justify-between items-start gap-4">
+                    <div class="flex items-start justify-between gap-4 rounded-xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-800 dark:bg-slate-950">
                         <div>
-                            <p class="text-sm font-semibold text-gray-800">
+                            <p class="text-sm font-semibold text-slate-800 dark:text-slate-200">
                                 {{ $comment->user->name }}
                                 <span class="text-xs font-normal text-gray-500 ml-2">{{ $comment->created_at->diffForHumans() }}</span>
                             </p>
-                            <p class="text-gray-700 text-sm mt-1">{{ $comment->body }}</p>
+                            <p class="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-400">{{ $comment->body }}</p>
                         </div>
                         @can('delete', $comment)
                             <form method="POST" action="{{ route('comments.destroy', $comment) }}" onsubmit="return confirm('Delete comment?');">

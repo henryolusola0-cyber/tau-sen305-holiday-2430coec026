@@ -1,4 +1,9 @@
 <x-guest-layout>
+    <div class="mb-6">
+        <p class="text-sm font-medium text-indigo-600 dark:text-indigo-400">Welcome back</p>
+        <h1 class="mt-1 text-2xl font-bold text-slate-950 dark:text-white">Sign in to your account</h1>
+    </div>
+
     <!-- Session Status -->
     <x-auth-session-status class="mb-4" :status="session('status')" />
 
