@@ -29,7 +29,9 @@
             </button>
             <div class="relative mx-auto flex min-h-[calc(100vh-5rem)] max-w-lg flex-col justify-center gap-6">
                 <a href="/" class="mx-auto flex items-center gap-3">
-                    <span class="grid h-11 w-11 place-items-center rounded-xl bg-indigo-600 text-sm font-bold text-white shadow-lg shadow-indigo-600/20">TA</span>
+                    <span class="grid h-11 w-11 place-items-center rounded-xl bg-indigo-600 text-white shadow-lg shadow-indigo-600/20">
+                        <x-brand-mark class="h-6 w-6" />
+                    </span>
                     <span class="text-xl font-bold text-slate-950 dark:text-white">TAU-SEN 305 <span class="text-indigo-600">Blog</span></span>
                 </a>
                 <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-xl shadow-slate-900/5 sm:p-8 dark:border-slate-800 dark:bg-slate-900">

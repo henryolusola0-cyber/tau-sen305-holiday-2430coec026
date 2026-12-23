@@ -1,7 +1,9 @@
 <nav x-data="{ open: false }" class="sticky top-0 z-40 border-b border-slate-200/80 bg-white/95 backdrop-blur-xl dark:border-slate-800 dark:bg-slate-950/95">
     <div class="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <a href="{{ route('dashboard') }}" class="flex items-center gap-3">
-            <span class="grid h-9 w-9 place-items-center rounded-xl bg-indigo-600 text-sm font-bold text-white">TA</span>
+            <span class="grid h-9 w-9 place-items-center rounded-xl bg-indigo-600 text-white">
+                <x-brand-mark class="h-5 w-5" />
+            </span>
             <div>
                 <p class="font-bold leading-none text-slate-950 dark:text-white">TAU-SEN 305</p>
                 <p class="mt-1 text-xs text-slate-500 dark:text-slate-400">Author dashboard</p>

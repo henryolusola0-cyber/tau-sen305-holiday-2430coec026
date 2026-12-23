@@ -16,7 +16,8 @@
     <nav class="sticky top-0 z-40 border-b border-slate-200/80 bg-white/90 backdrop-blur-xl dark:border-slate-800 dark:bg-slate-950/90">
         <div class="mx-auto flex h-16 max-w-5xl items-center justify-between px-4 sm:px-6">
             <a href="{{ route('home') }}" class="flex items-center gap-2 text-sm font-bold text-slate-700 hover:text-indigo-600 dark:text-slate-200">
-                <span aria-hidden="true">←</span> Back to articles
+                <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M19 12H5m6 6l-6-6 6-6"/></svg>
+                Back to articles
             </a>
             <div class="flex items-center gap-2">
                 <button type="button" onclick="toggleTheme()" aria-label="Toggle color theme" class="grid h-10 w-10 place-items-center rounded-xl border border-slate-200 bg-white text-slate-600 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300">
@@ -33,11 +34,7 @@
     </nav>
 
     <main class="mx-auto max-w-5xl px-4 py-8 sm:px-6 sm:py-12">
-        @if(session('success'))
-            <div class="mb-6 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-medium text-emerald-800 dark:border-emerald-900 dark:bg-emerald-950/40 dark:text-emerald-300">
-                {{ session('success') }}
-            </div>
-        @endif
+        <x-flash-message :message="session('success')" />
 
         <article class="mb-8 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-10 dark:border-slate-800 dark:bg-slate-900">
             <div class="mb-6 flex flex-wrap items-center justify-between gap-3">
@@ -95,7 +92,7 @@
                         <div>
                             <p class="text-sm font-semibold text-slate-800 dark:text-slate-200">
                                 {{ $comment->user->name }}
-                                <span class="text-xs font-normal text-gray-500 ml-2">{{ $comment->created_at->diffForHumans() }}</span>
+                                <span class="ml-2 text-xs font-normal text-slate-500 dark:text-slate-400">{{ $comment->created_at->diffForHumans() }}</span>
                             </p>
                             <p class="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-400">{{ $comment->body }}</p>
                         </div>
@@ -108,10 +105,13 @@
                         @endcan
                     </div>
                 @empty
-                    <p class="text-sm text-gray-500">No comments yet. Be the first to comment!</p>
+                    <p class="text-sm text-slate-500 dark:text-slate-400">No comments yet. Be the first to comment!</p>
                 @endforelse
             </div>
         </section>
     </main>
+    <footer class="mx-auto max-w-5xl px-4 pb-8 text-center text-xs text-slate-400 sm:px-6 dark:text-slate-500">
+        TAU-SEN 305 Blog · Share what you learn.
+    </footer>
 </body>
 </html>

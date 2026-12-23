@@ -16,7 +16,9 @@
     <nav class="sticky top-0 z-40 border-b border-slate-200/80 bg-white/90 backdrop-blur-xl dark:border-slate-800 dark:bg-slate-950/90">
         <div class="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
             <a href="{{ route('home') }}" class="flex items-center gap-3">
-                <span class="grid h-9 w-9 place-items-center rounded-xl bg-indigo-600 text-sm font-bold text-white shadow-lg shadow-indigo-600/20">TA</span>
+                <span class="grid h-9 w-9 place-items-center rounded-xl bg-indigo-600 text-white shadow-lg shadow-indigo-600/20">
+                    <x-brand-mark class="h-5 w-5" />
+                </span>
                 <span class="font-bold tracking-tight text-slate-950 dark:text-white">TAU-SEN 305 <span class="text-indigo-600">Blog</span></span>
             </a>
             <div class="flex items-center gap-2">
@@ -47,11 +49,7 @@
         </section>
 
         <section class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
-            @if(session('success'))
-                <div class="mb-6 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-medium text-emerald-800 dark:border-emerald-900 dark:bg-emerald-950/40 dark:text-emerald-300">
-                    {{ session('success') }}
-                </div>
-            @endif
+            <x-flash-message :message="session('success')" />
 
             <form method="GET" action="{{ route('posts.index') }}" class="mb-8 grid gap-3 rounded-2xl border border-slate-200 bg-white p-3 shadow-sm sm:grid-cols-[minmax(0,1fr)_220px_auto] dark:border-slate-800 dark:bg-slate-900">
                 <label class="relative">
@@ -93,7 +91,10 @@
                                         <span class="grid h-9 w-9 place-items-center rounded-full bg-slate-900 text-xs font-bold text-white dark:bg-indigo-600">{{ strtoupper(substr($post->user->name, 0, 1)) }}</span>
                                         <span class="font-medium text-slate-700 dark:text-slate-300">{{ $post->user->name }}</span>
                                     </div>
-                                    <span class="font-semibold text-indigo-600 dark:text-indigo-400">Read →</span>
+                                    <span class="inline-flex items-center gap-1 font-semibold text-indigo-600 dark:text-indigo-400">
+                                        Read
+                                        <svg class="h-4 w-4 transition-transform group-hover:translate-x-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M5 12h14m-6-6l6 6-6 6"/></svg>
+                                    </span>
                                 </div>
                             </a>
                         </article>
@@ -109,5 +110,11 @@
             @endif
         </section>
     </main>
+    <footer class="border-t border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-950">
+        <div class="mx-auto flex max-w-7xl flex-col gap-3 px-4 py-6 text-sm text-slate-500 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8 dark:text-slate-400">
+            <span>© {{ now()->year }} TAU-SEN 305 Blog</span>
+            <span>Ideas shared by students, for students.</span>
+        </div>
+    </footer>
 </body>
 </html>
