@@ -108,4 +108,9 @@ Save screenshots of the running web interface and successful Postman JWT request
   <img src="screenshots/login-light.png" alt="TAU-SEN 305 Blog Platform sign-in page in light mode" width="48%">
   <img src="screenshots/login-dark.png" alt="TAU-SEN 305 Blog Platform sign-in page in dark mode" width="48%">
 </p>
+
+<h3>Post editor</h3>
+<p align="center">
+  <img src="screenshots/post-editor.png" alt="TAU-SEN 305 Blog Platform post editor" width="70%">
+</p>
 </details>
