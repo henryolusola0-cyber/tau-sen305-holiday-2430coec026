@@ -1,23 +1,23 @@
 <nav x-data="{ open: false }" class="site-header">
     <div class="page-container flex h-[76px] items-center justify-between gap-6">
-        <a href="{{ route('home') }}" class="flex items-center gap-3" aria-label="TAU-SEN 305 community journal home">
+        <a href="{{ route('home') }}" class="flex items-center gap-3" aria-label="TAU-SEN 305 blog home">
             <span class="site-brand-mark">
                 <x-brand-mark class="h-6 w-6" />
             </span>
             <span>
                 <span class="site-brand-name">TAU-SEN 305</span>
-                <span class="site-brand-caption">Community journal</span>
+                <span class="site-brand-caption">Blog platform</span>
             </span>
         </a>
 
         <div class="hidden items-center gap-2 md:flex">
-            <a href="{{ route('home') }}" class="site-nav-link">Explore stories</a>
+            <a href="{{ route('home') }}" class="site-nav-link">Browse posts</a>
             @auth
                 <a href="{{ route('dashboard') }}" class="site-nav-link">My workspace</a>
-                <a href="{{ route('posts.create') }}" class="primary-button">Write a story</a>
+                <a href="{{ route('posts.create') }}" class="primary-button">Write a post</a>
             @else
                 <a href="{{ route('login') }}" class="site-nav-link">Sign in</a>
-                <a href="{{ route('register') }}" class="primary-button">Join the journal</a>
+                <a href="{{ route('register') }}" class="primary-button">Join the blog</a>
             @endauth
             <button type="button" onclick="toggleTheme()" aria-label="Toggle color theme" class="icon-button">
                 <svg class="h-5 w-5 dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M20.354 15.354A9 9 0 018.646 3.646 9 9 0 1020.354 15.354z"/></svg>
@@ -46,13 +46,13 @@
 
     <div id="public-mobile-navigation" x-show="open" x-cloak class="border-t border-stone-200 px-4 py-4 dark:border-slate-800 md:hidden">
         <div class="mx-auto flex max-w-7xl flex-col gap-2">
-            <a href="{{ route('home') }}" class="site-nav-link">Explore stories</a>
+            <a href="{{ route('home') }}" class="site-nav-link">Browse posts</a>
             @auth
                 <a href="{{ route('dashboard') }}" class="site-nav-link">My workspace</a>
-                <a href="{{ route('posts.create') }}" class="primary-button">Write a story</a>
+                <a href="{{ route('posts.create') }}" class="primary-button">Write a post</a>
             @else
                 <a href="{{ route('login') }}" class="site-nav-link">Sign in</a>
-                <a href="{{ route('register') }}" class="primary-button">Join the journal</a>
+                <a href="{{ route('register') }}" class="primary-button">Join the blog</a>
             @endauth
         </div>
     </div>

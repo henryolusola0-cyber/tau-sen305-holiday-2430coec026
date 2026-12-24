@@ -2,7 +2,7 @@
     <div class="mb-8">
         <p class="eyebrow">Join the community</p>
         <h1 class="editorial-title mt-3 text-3xl">Bring your ideas in.</h1>
-        <p class="mt-2 text-sm leading-6 text-slate-500 dark:text-slate-400">Create an account to publish stories and join the conversation.</p>
+        <p class="mt-2 text-sm leading-6 text-slate-500 dark:text-slate-400">Create an account to publish posts and comment on the community blog.</p>
     </div>
 
     <form method="POST" action="{{ route('register') }}">

@@ -2,11 +2,11 @@
     <x-slot name="header">
         <div class="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
             <div>
-                <p class="eyebrow">Your corner of the journal</p>
+                <p class="eyebrow">Your blog workspace</p>
                 <h1 class="editorial-title mt-2 text-4xl sm:text-5xl">Good to see you, {{ Str::before(Auth::user()->name, ' ') }}.</h1>
                 <p class="mt-3 text-sm leading-6 text-slate-500 dark:text-slate-400">Manage your writing and keep your ideas moving.</p>
             </div>
-            <a href="{{ route('posts.create') }}" class="primary-button">Write a story <span aria-hidden="true">↗</span></a>
+            <a href="{{ route('posts.create') }}" class="primary-button">Write a post <span aria-hidden="true">↗</span></a>
         </div>
     </x-slot>
 
@@ -20,14 +20,14 @@
 
         <section class="mb-10 grid gap-4 sm:grid-cols-3" aria-label="Your writing at a glance">
             <div class="surface-card p-6">
-                <p class="text-sm font-semibold text-slate-500 dark:text-slate-400">All stories</p>
+                <p class="text-sm font-semibold text-slate-500 dark:text-slate-400">All posts</p>
                 <p class="mt-3 font-serif text-4xl text-slate-950 dark:text-white">{{ $posts->count() }}</p>
                 <p class="mt-2 text-xs text-slate-500 dark:text-slate-400">Everything you’ve written</p>
             </div>
             <div class="surface-card p-6">
                 <p class="text-sm font-semibold text-slate-500 dark:text-slate-400">Published</p>
                 <p class="mt-3 font-serif text-4xl text-emerald-800 dark:text-emerald-300">{{ $publishedCount }}</p>
-                <p class="mt-2 text-xs text-slate-500 dark:text-slate-400">Stories visible to readers</p>
+                <p class="mt-2 text-xs text-slate-500 dark:text-slate-400">Posts visible to readers</p>
             </div>
             <div class="surface-card p-6">
                 <p class="text-sm font-semibold text-slate-500 dark:text-slate-400">Drafts</p>
@@ -36,13 +36,13 @@
             </div>
         </section>
 
-        <section aria-labelledby="your-stories-heading">
+        <section aria-labelledby="your-posts-heading">
             <div class="mb-5 flex items-end justify-between gap-4">
                 <div>
                     <p class="eyebrow">The writing desk</p>
-                    <h2 id="your-stories-heading" class="editorial-title mt-2 text-3xl">Your stories</h2>
+                    <h2 id="your-posts-heading" class="editorial-title mt-2 text-3xl">Your posts</h2>
                 </div>
-                <a href="{{ route('home') }}" class="hidden rounded-full px-3 py-2 text-sm font-semibold text-emerald-800 hover:bg-emerald-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 sm:inline-flex dark:text-emerald-300 dark:hover:bg-emerald-950/50">View public journal</a>
+                <a href="{{ route('home') }}" class="hidden rounded-full px-3 py-2 text-sm font-semibold text-emerald-800 hover:bg-emerald-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 sm:inline-flex dark:text-emerald-300 dark:hover:bg-emerald-950/50">View public blog</a>
             </div>
 
             @if($posts->count())
@@ -73,9 +73,9 @@
                     <span class="mx-auto grid h-14 w-14 place-items-center rounded-full bg-lime-100 text-emerald-900 dark:bg-emerald-950 dark:text-emerald-300">
                         <x-brand-mark class="h-7 w-7" />
                     </span>
-                    <h3 class="editorial-title mt-5 text-2xl">Your first story starts here.</h3>
+                    <h3 class="editorial-title mt-5 text-2xl">Your first post starts here.</h3>
                     <p class="mx-auto mt-2 max-w-md text-sm leading-6 text-slate-500 dark:text-slate-400">Share a lesson, a project, or a question with the community. You can save it as a draft before publishing.</p>
-                    <a href="{{ route('posts.create') }}" class="primary-button mt-6">Create your first story</a>
+                    <a href="{{ route('posts.create') }}" class="primary-button mt-6">Create your first post</a>
                 </div>
             @endif
         </section>

@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ $post->title }} — TAU-SEN 305 Journal</title>
+    <title>{{ $post->title }} — TAU-SEN 305 Blog Platform</title>
     <script>
         const savedTheme = localStorage.getItem('theme');
         if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
@@ -18,7 +18,7 @@
     <main class="page-container max-w-5xl py-8 sm:py-12">
         <a href="{{ route('home') }}" class="mb-8 inline-flex items-center gap-2 rounded-full px-3 py-2 text-sm font-semibold text-slate-600 transition hover:bg-white hover:text-emerald-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 dark:text-slate-300 dark:hover:bg-slate-900 dark:hover:text-white">
             <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M19 12H5m6 6-6-6 6-6"/></svg>
-            All stories
+            All posts
         </a>
 
         <x-flash-message :message="session('success')" />
@@ -29,7 +29,7 @@
                     <span class="category-pill">{{ $post->category->name }}</span>
                     @can('update', $post)
                         <div class="flex items-center gap-2">
-                            <a href="{{ route('posts.edit', $post) }}" class="secondary-button px-4 py-2">Edit story</a>
+                            <a href="{{ route('posts.edit', $post) }}" class="secondary-button px-4 py-2">Edit post</a>
                             <form method="POST" action="{{ route('posts.destroy', $post) }}" onsubmit="return confirm('Delete this post?');">
                                 @csrf
                                 @method('DELETE')
@@ -39,7 +39,7 @@
                     @endcan
                 </div>
 
-                <p class="eyebrow">From the community journal</p>
+                <p class="eyebrow">From the TAU-SEN 305 blog</p>
                 <h1 class="editorial-title mt-4 max-w-4xl text-4xl leading-[1.08] sm:text-5xl lg:text-6xl">{{ $post->title }}</h1>
 
                 <div class="mt-8 flex flex-wrap items-center justify-between gap-5 border-t border-stone-200 pt-6 dark:border-slate-800">

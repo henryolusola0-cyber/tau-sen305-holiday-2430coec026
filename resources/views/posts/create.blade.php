@@ -2,9 +2,9 @@
     <x-slot name="header">
         <div class="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
             <div>
-                <p class="eyebrow">Writer workspace / New story</p>
+                <p class="eyebrow">Writer workspace / New post</p>
                 <h1 class="editorial-title mt-2 text-4xl sm:text-5xl">Start with an idea.</h1>
-                <p class="mt-3 max-w-2xl text-sm leading-6 text-slate-500 dark:text-slate-400">Write something useful, personal, or curious. Your story belongs in the journal.</p>
+                <p class="mt-3 max-w-2xl text-sm leading-6 text-slate-500 dark:text-slate-400">Write something useful, personal, or curious. Your post will be part of the TAU-SEN 305 blog.</p>
             </div>
             <a href="{{ route('dashboard') }}" class="secondary-button">Back to workspace</a>
         </div>
@@ -18,8 +18,8 @@
                 @csrf
                 <div class="grid gap-7 p-6 sm:p-9">
                     <div>
-                        <label for="title" class="field-label">Story title</label>
-                        <input id="title" type="text" name="title" value="{{ old('title') }}" class="form-control text-lg" placeholder="Give your story a clear, memorable title" required>
+                        <label for="title" class="field-label">Post title</label>
+                        <input id="title" type="text" name="title" value="{{ old('title') }}" class="form-control text-lg" placeholder="Give your post a clear, memorable title" required>
                         @error('title') <p class="mt-2 text-sm text-rose-700 dark:text-rose-300">{{ $message }}</p> @enderror
                     </div>
 
@@ -45,17 +45,17 @@
                     </div>
 
                     <div>
-                        <label for="body" class="field-label">Your story</label>
+                        <label for="body" class="field-label">Your post</label>
                         <textarea id="body" name="body" rows="16" class="form-control resize-y leading-7" placeholder="Start writing here…" required>{{ old('body') }}</textarea>
                         @error('body') <p class="mt-2 text-sm text-rose-700 dark:text-rose-300">{{ $message }}</p> @enderror
                     </div>
                 </div>
 
                 <div class="flex flex-col-reverse gap-3 border-t border-stone-200 bg-stone-50/80 px-6 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-9 dark:border-slate-800 dark:bg-slate-950/60">
-                    <p class="text-xs text-slate-500 dark:text-slate-400">You can edit your story after publishing.</p>
+                    <p class="text-xs text-slate-500 dark:text-slate-400">You can edit your post after publishing.</p>
                     <div class="flex flex-col-reverse gap-3 sm:flex-row">
                         <a href="{{ route('dashboard') }}" class="secondary-button">Cancel</a>
-                        <button type="submit" class="primary-button">Publish story</button>
+                        <button type="submit" class="primary-button">Publish post</button>
                     </div>
                 </div>
             </form>

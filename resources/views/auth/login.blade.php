@@ -2,7 +2,7 @@
     <div class="mb-8">
         <p class="eyebrow">Welcome back</p>
         <h1 class="editorial-title mt-3 text-3xl">Pick up where you left off.</h1>
-        <p class="mt-2 text-sm leading-6 text-slate-500 dark:text-slate-400">Sign in to your TAU-SEN 305 journal account.</p>
+        <p class="mt-2 text-sm leading-6 text-slate-500 dark:text-slate-400">Sign in to manage your posts on the TAU-SEN 305 blog.</p>
     </div>
 
     <!-- Session Status -->

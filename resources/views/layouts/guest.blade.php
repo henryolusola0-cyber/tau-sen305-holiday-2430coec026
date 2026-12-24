@@ -5,7 +5,7 @@
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="csrf-token" content="{{ csrf_token() }}">
 
-        <title>@yield('title', config('app.name', 'TAU-SEN 305 Journal'))</title>
+        <title>@yield('title', config('app.name', 'TAU-SEN 305 Blog Platform'))</title>
 
         <!-- Fonts -->
         <link rel="preconnect" href="https://fonts.bunny.net">
@@ -31,7 +31,7 @@
                     </span>
                     <span>
                         <span class="block text-sm font-bold tracking-wide">TAU-SEN 305</span>
-                        <span class="mt-1 block text-[10px] font-semibold uppercase tracking-[0.18em] text-emerald-200">Community journal</span>
+                        <span class="mt-1 block text-[10px] font-semibold uppercase tracking-[0.18em] text-emerald-200">Multi-user blog platform</span>
                     </span>
                 </a>
                 <div class="relative max-w-xl">
@@ -40,7 +40,7 @@
                     <p class="mt-6 max-w-md text-lg leading-8 text-emerald-100/80">Join students sharing ideas, experiments, and lessons from the world of technology.</p>
                     <div class="mt-10 flex items-center gap-3 text-sm text-emerald-100/75">
                         <span class="h-px w-10 bg-lime-300"></span>
-                        Stories made stronger by community.
+                        Posts made stronger by community.
                     </div>
                 </div>
                 <p class="relative text-xs text-emerald-100/60">© {{ now()->year }} TAU-SEN 305 · Ideas shared by students, for students.</p>
@@ -58,13 +58,13 @@
                         <span class="site-brand-mark"><x-brand-mark class="h-6 w-6" /></span>
                         <span>
                             <span class="site-brand-name">TAU-SEN 305</span>
-                            <span class="site-brand-caption">Community journal</span>
+                            <span class="site-brand-caption">Blog platform</span>
                         </span>
                     </a>
                     <div class="auth-panel">
                         {{ $slot }}
                     </div>
-                    <p class="mt-6 text-center text-xs text-slate-500 dark:text-slate-400">TAU-SEN 305 · A journal for ideas in progress.</p>
+                    <p class="mt-6 text-center text-xs text-slate-500 dark:text-slate-400">TAU-SEN 305 · A blog for the student community.</p>
                 </div>
             </main>
         </div>

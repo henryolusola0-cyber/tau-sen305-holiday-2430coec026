@@ -2,11 +2,11 @@
     <x-slot name="header">
         <div class="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
             <div>
-                <p class="eyebrow">Writer workspace / Edit story</p>
-                <h1 class="editorial-title mt-2 text-4xl sm:text-5xl">Refine your story.</h1>
+                <p class="eyebrow">Writer workspace / Edit post</p>
+                <h1 class="editorial-title mt-2 text-4xl sm:text-5xl">Refine your post.</h1>
                 <p class="mt-3 max-w-2xl text-sm leading-6 text-slate-500 dark:text-slate-400">Make your changes, then save them for the community.</p>
             </div>
-            <a href="{{ route('posts.show', $post) }}" class="secondary-button">View story</a>
+            <a href="{{ route('posts.show', $post) }}" class="secondary-button">View post</a>
         </div>
     </x-slot>
 
@@ -20,7 +20,7 @@
 
                 <div class="grid gap-7 p-6 sm:p-9">
                     <div>
-                        <label for="title" class="field-label">Story title</label>
+                        <label for="title" class="field-label">Post title</label>
                         <input id="title" type="text" name="title" value="{{ old('title', $post->title) }}" class="form-control text-lg" required>
                         @error('title') <p class="mt-2 text-sm text-rose-700 dark:text-rose-300">{{ $message }}</p> @enderror
                     </div>
@@ -47,7 +47,7 @@
                     </div>
 
                     <div>
-                        <label for="body" class="field-label">Your story</label>
+                        <label for="body" class="field-label">Your post</label>
                         <textarea id="body" name="body" rows="16" class="form-control resize-y leading-7" required>{{ old('body', $post->body) }}</textarea>
                         @error('body') <p class="mt-2 text-sm text-rose-700 dark:text-rose-300">{{ $message }}</p> @enderror
                     </div>
