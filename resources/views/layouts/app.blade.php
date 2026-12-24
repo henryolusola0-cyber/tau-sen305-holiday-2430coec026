@@ -5,7 +5,7 @@
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="csrf-token" content="{{ csrf_token() }}">
 
-        <title>{{ config('app.name', 'TAU-SEN 305 Blog') }}</title>
+        <title>@yield('title', config('app.name', 'TAU-SEN 305 Journal'))</title>
 
         <!-- Fonts -->
         <link rel="preconnect" href="https://fonts.bunny.net">
@@ -21,19 +21,17 @@
         </script>
     </head>
     <body class="font-sans antialiased">
-        <div class="min-h-screen bg-slate-50 dark:bg-slate-950">
+        <div class="min-h-screen">
             @include('layouts.navigation')
 
-            <!-- Page Heading -->
             @isset($header)
-                <header class="border-b border-slate-200/80 bg-white dark:border-slate-800 dark:bg-slate-950">
-                    <div class="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
+                <header class="border-b border-stone-200/80 bg-white/70 dark:border-slate-800 dark:bg-slate-950/70">
+                    <div class="page-container py-8 sm:py-10">
                         {{ $header }}
                     </div>
                 </header>
             @endisset
 
-            <!-- Page Content -->
             <main>
                 {{ $slot }}
             </main>

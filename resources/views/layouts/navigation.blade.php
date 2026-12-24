@@ -1,49 +1,62 @@
-<nav x-data="{ open: false }" class="sticky top-0 z-40 border-b border-slate-200/80 bg-white/95 backdrop-blur-xl dark:border-slate-800 dark:bg-slate-950/95">
-    <div class="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+<nav x-data="{ open: false }" class="site-header">
+    <div class="page-container flex h-[76px] items-center justify-between gap-6">
         <a href="{{ route('dashboard') }}" class="flex items-center gap-3">
-            <span class="grid h-9 w-9 place-items-center rounded-xl bg-indigo-600 text-white">
-                <x-brand-mark class="h-5 w-5" />
+            <span class="site-brand-mark">
+                <x-brand-mark class="h-6 w-6" />
             </span>
-            <div>
-                <p class="font-bold leading-none text-slate-950 dark:text-white">TAU-SEN 305</p>
-                <p class="mt-1 text-xs text-slate-500 dark:text-slate-400">Author dashboard</p>
-            </div>
+            <span>
+                <span class="site-brand-name">TAU-SEN 305</span>
+                <span class="site-brand-caption">Writer workspace</span>
+            </span>
         </a>
 
-        <div class="hidden items-center gap-2 sm:flex">
-            <a href="{{ route('home') }}" class="secondary-button">View public blog</a>
-            <button type="button" onclick="toggleTheme()" aria-label="Toggle color theme" class="grid h-10 w-10 place-items-center rounded-xl border border-slate-200 bg-white text-slate-600 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300">
-                <svg class="h-5 w-5 dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M20.354 15.354A9 9 0 018.646 3.646 9 9 0 1020.354 15.354z"/></svg>
-                <svg class="hidden h-5 w-5 dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 3v2m0 14v2m9-9h-2M5 12H3m15.364-6.364l-1.414 1.414M7.05 16.95l-1.414 1.414m12.728 0l-1.414-1.414M7.05 7.05L5.636 5.636M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+        <div class="hidden items-center gap-2 md:flex">
+            <a href="{{ route('home') }}" class="site-nav-link">Public journal</a>
+            <a href="{{ route('posts.create') }}" class="primary-button">Write a story</a>
+            <button type="button" onclick="toggleTheme()" aria-label="Toggle color theme" class="icon-button">
+                <svg class="h-5 w-5 dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M20.354 15.354A9 9 0 018.646 3.646 9 9 0 1020.354 15.354z"/></svg>
+                <svg class="hidden h-5 w-5 dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 3v2m0 14v2m9-9h-2M5 12H3m15.364-6.364l-1.414 1.414M7.05 16.95l-1.414 1.414m12.728 0l-1.414-1.414M7.05 7.05L5.636 5.636M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
             </button>
             <x-dropdown align="right" width="48">
                 <x-slot name="trigger">
-                    <button class="flex items-center gap-3 rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm font-semibold text-slate-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200">
-                        <span class="grid h-7 w-7 place-items-center rounded-full bg-indigo-100 text-xs font-bold text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300">{{ strtoupper(substr(Auth::user()->name, 0, 1)) }}</span>
+                    <button class="flex items-center gap-3 rounded-full border border-stone-200 bg-white py-1.5 pl-1.5 pr-4 text-sm font-semibold text-slate-700 transition hover:border-stone-300 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200">
+                        <span class="grid h-8 w-8 place-items-center rounded-full bg-lime-200 text-xs font-bold text-emerald-950 dark:bg-emerald-800 dark:text-emerald-100">{{ strtoupper(substr(Auth::user()->name, 0, 1)) }}</span>
                         {{ Auth::user()->name }}
+                        <svg class="h-4 w-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="m7 10 5 5 5-5"/></svg>
                     </button>
                 </x-slot>
                 <x-slot name="content">
-                    <x-dropdown-link :href="route('profile.edit')">{{ __('Profile') }}</x-dropdown-link>
+                    <x-dropdown-link :href="route('profile.edit')">{{ __('Profile settings') }}</x-dropdown-link>
                     <form method="POST" action="{{ route('logout') }}">
                         @csrf
-                        <x-dropdown-link :href="route('logout')" onclick="event.preventDefault(); this.closest('form').submit();">{{ __('Log Out') }}</x-dropdown-link>
+                        <x-dropdown-link :href="route('logout')" onclick="event.preventDefault(); this.closest('form').submit();">{{ __('Log out') }}</x-dropdown-link>
                     </form>
                 </x-slot>
             </x-dropdown>
         </div>
 
-        <button @click="open = !open" class="grid h-10 w-10 place-items-center rounded-xl border border-slate-200 text-slate-600 sm:hidden dark:border-slate-700 dark:text-slate-300" aria-label="Open navigation">
-            <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        <button
+            type="button"
+            @click="open = !open"
+            :aria-expanded="open.toString()"
+            aria-controls="workspace-mobile-navigation"
+            aria-label="Toggle navigation"
+            class="icon-button md:hidden"
+        >
+            <svg x-show="!open" class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-width="1.8" d="M4 7h16M4 12h16M4 17h16"/></svg>
+            <svg x-show="open" x-cloak class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="m6 6 12 12M18 6 6 18"/></svg>
         </button>
     </div>
-    <div x-show="open" x-cloak class="border-t border-slate-200 px-4 py-4 sm:hidden dark:border-slate-800">
-        <div class="flex flex-col gap-2">
-            <a href="{{ route('home') }}" class="secondary-button">View public blog</a>
-            <a href="{{ route('profile.edit') }}" class="secondary-button">Profile</a>
+
+    <div id="workspace-mobile-navigation" x-show="open" x-cloak class="border-t border-stone-200 px-4 py-4 dark:border-slate-800 md:hidden">
+        <div class="mx-auto flex max-w-7xl flex-col gap-2">
+            <a href="{{ route('home') }}" class="site-nav-link">Public journal</a>
+            <a href="{{ route('posts.create') }}" class="primary-button">Write a story</a>
+            <a href="{{ route('profile.edit') }}" class="site-nav-link">Profile settings</a>
+            <button type="button" onclick="toggleTheme()" class="site-nav-link text-left">Switch color theme</button>
             <form method="POST" action="{{ route('logout') }}">
                 @csrf
-                <button type="submit" class="secondary-button w-full text-red-600 dark:text-red-400">Log out</button>
+                <button type="submit" class="site-nav-link w-full text-left text-rose-700 dark:text-rose-300">Log out</button>
             </form>
         </div>
     </div>

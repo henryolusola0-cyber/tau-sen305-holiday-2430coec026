@@ -1,7 +1,8 @@
 <x-guest-layout>
-    <div class="mb-6">
-        <p class="text-sm font-medium text-indigo-600 dark:text-indigo-400">Welcome back</p>
-        <h1 class="mt-1 text-2xl font-bold text-slate-950 dark:text-white">Sign in to your account</h1>
+    <div class="mb-8">
+        <p class="eyebrow">Welcome back</p>
+        <h1 class="editorial-title mt-3 text-3xl">Pick up where you left off.</h1>
+        <p class="mt-2 text-sm leading-6 text-slate-500 dark:text-slate-400">Sign in to your TAU-SEN 305 journal account.</p>
     </div>
 
     <!-- Session Status -->
@@ -37,14 +38,14 @@
             </label>
         </div>
 
-        <div class="flex items-center justify-end mt-4">
+        <div class="mt-6 flex flex-col-reverse items-stretch justify-between gap-4 sm:flex-row sm:items-center">
             @if (Route::has('password.request'))
                 <a class="rounded-md text-sm text-slate-600 underline hover:text-indigo-600 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 dark:text-slate-400 dark:hover:text-indigo-300 dark:focus:ring-offset-slate-900" href="{{ route('password.request') }}">
                     {{ __('Forgot your password?') }}
                 </a>
             @endif
 
-            <x-primary-button class="ms-3">
+            <x-primary-button>
                 {{ __('Log in') }}
             </x-primary-button>
         </div>

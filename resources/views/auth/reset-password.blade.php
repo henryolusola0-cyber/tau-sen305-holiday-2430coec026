@@ -1,5 +1,11 @@
 <x-guest-layout>
-    <form method="POST" action="{{ route('password.store') }}">
+    <div class="mb-7">
+        <p class="eyebrow">Account recovery</p>
+        <h1 class="editorial-title mt-3 text-3xl">{{ __('Choose a new password') }}</h1>
+        <p class="mt-2 text-sm leading-6 text-slate-500 dark:text-slate-400">Set a new password to get back into your journal account.</p>
+    </div>
+
+    <form method="POST" action="{{ route('password.store') }}" class="grid gap-4">
         @csrf
 
         <!-- Password Reset Token -->
@@ -13,14 +19,14 @@
         </div>
 
         <!-- Password -->
-        <div class="mt-4">
+        <div>
             <x-input-label for="password" :value="__('Password')" />
             <x-text-input id="password" class="block mt-1 w-full" type="password" name="password" required autocomplete="new-password" />
             <x-input-error :messages="$errors->get('password')" class="mt-2" />
         </div>
 
         <!-- Confirm Password -->
-        <div class="mt-4">
+        <div>
             <x-input-label for="password_confirmation" :value="__('Confirm Password')" />
 
             <x-text-input id="password_confirmation" class="block mt-1 w-full"
@@ -30,7 +36,7 @@
             <x-input-error :messages="$errors->get('password_confirmation')" class="mt-2" />
         </div>
 
-        <div class="flex items-center justify-end mt-4">
+        <div class="mt-2 flex justify-end">
             <x-primary-button>
                 {{ __('Reset Password') }}
             </x-primary-button>

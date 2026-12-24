@@ -1,10 +1,10 @@
 <section class="space-y-6">
     <header>
-        <h2 class="text-lg font-semibold text-slate-950 dark:text-white">
+        <h2 class="editorial-title text-2xl">
             {{ __('Delete Account') }}
         </h2>
 
-        <p class="mt-1 text-sm leading-6 text-slate-600 dark:text-slate-400">
+        <p class="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-400">
             {{ __('Once your account is deleted, all of its resources and data will be permanently deleted. Before deleting your account, please download any data or information that you wish to retain.') }}
         </p>
     </header>
@@ -19,7 +19,7 @@
             @csrf
             @method('delete')
 
-            <h2 class="text-lg font-semibold text-slate-950 dark:text-white">
+            <h2 class="editorial-title text-2xl">
                 {{ __('Are you sure you want to delete your account?') }}
             </h2>
 
