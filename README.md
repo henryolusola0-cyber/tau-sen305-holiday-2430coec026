@@ -96,10 +96,16 @@ The API feature tests cover public post filtering, JWT authentication lifecycle,
 Save screenshots of the running web interface and successful Postman JWT requests in [`screenshots/`](screenshots/). Capture your own local run so the screenshots reflect the actual seeded data and test results.
 
 <details>
-<summary>View the blog homepage in light and dark mode</summary>
+<summary>View homepage and sign-in screenshots in light and dark mode</summary>
 
 <p align="center">
   <img src="screenshots/homepage-light.png" alt="TAU-SEN 305 Blog Platform homepage in light mode" width="48%">
   <img src="screenshots/homepage-dark.png" alt="TAU-SEN 305 Blog Platform homepage in dark mode" width="48%">
+</p>
+
+<h3>Sign-in page</h3>
+<p align="center">
+  <img src="screenshots/login-light.png" alt="TAU-SEN 305 Blog Platform sign-in page in light mode" width="48%">
+  <img src="screenshots/login-dark.png" alt="TAU-SEN 305 Blog Platform sign-in page in dark mode" width="48%">
 </p>
 </details>
